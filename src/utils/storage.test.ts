@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { loadDesigns, saveDesigns } from './storage'
+import { loadDesigns, saveDesigns, seedDesignsIfEmpty } from './storage'
 import type { Design } from '../types'
 
 const mockDesign: Design = {
@@ -37,5 +37,38 @@ describe('saveDesigns', () => {
   it('persists designs to localStorage', () => {
     saveDesigns([mockDesign])
     expect(JSON.parse(localStorage.getItem('lacoste_designs')!)).toEqual([mockDesign])
+  })
+})
+
+describe('seedDesignsIfEmpty', () => {
+  beforeEach(() => localStorage.clear())
+
+  it('returns 6 seed designs when storage is empty', () => {
+    const result = seedDesignsIfEmpty()
+    expect(result).toHaveLength(6)
+  })
+
+  it('seeds have valid Design shape', () => {
+    const result = seedDesignsIfEmpty()
+    result.forEach((d) => {
+      expect(d.id).toMatch(/^seed-\d$/)
+      expect(typeof d.createdAt).toBe('number')
+      expect(d.dataURL).toMatch(/^data:image\/svg\+xml;base64,/)
+      expect(d.canvasJSON).toBe('{}')
+      expect(d.likes).toBeGreaterThanOrEqual(50)
+      expect(d.likes).toBeLessThanOrEqual(350)
+    })
+  })
+
+  it('does not overwrite existing designs', () => {
+    saveDesigns([mockDesign])
+    const result = seedDesignsIfEmpty()
+    expect(result).toHaveLength(1)
+    expect(result[0].id).toBe('test-1')
+  })
+
+  it('persists seeds to localStorage', () => {
+    seedDesignsIfEmpty()
+    expect(loadDesigns()).toHaveLength(6)
   })
 })

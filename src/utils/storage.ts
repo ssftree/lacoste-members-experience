@@ -1,4 +1,6 @@
 import type { Design } from '../types'
+import { CARD_BG_COLORS } from '../types'
+import { shirtToDataURL } from '../assets/ShirtSVG'
 
 const DESIGNS_KEY = 'lacoste_designs'
 
@@ -13,4 +15,22 @@ export function loadDesigns(): Design[] {
 
 export function saveDesigns(designs: Design[]): void {
   localStorage.setItem(DESIGNS_KEY, JSON.stringify(designs))
+}
+
+export function seedDesignsIfEmpty(): Design[] {
+  if (loadDesigns().length > 0) return loadDesigns()
+
+  const SEED_COLORS = ['#1A1A2E', '#2D6A4F', '#E63946', '#457B9D', '#F4A261', '#6A4C93']
+  const seeds: Design[] = SEED_COLORS.map((color, i) => ({
+    id: `seed-${i}`,
+    createdAt: Date.now() - i * 86400000,
+    dataURL: shirtToDataURL(color, 300, 345),
+    canvasJSON: '{}',
+    likes: Math.floor(Math.random() * 300) + 50,
+    fit: (['classic', 'loose', 'longSleeves', 'regular', 'relaxFit'] as const)[i % 5],
+    gender: i % 2 === 0 ? 'men' : 'women',
+    bgColor: CARD_BG_COLORS[i % CARD_BG_COLORS.length],
+  }))
+  saveDesigns(seeds)
+  return seeds
 }
