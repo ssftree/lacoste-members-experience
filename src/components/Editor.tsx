@@ -69,8 +69,9 @@ export function Editor({ onBack }: EditorProps) {
       case 'move':
         c.selection = true
         break
+
       case 'erase':
-        c.selection = true
+        c.selection = false
         c.defaultCursor = 'not-allowed'
         break
       case 'draw':
@@ -87,9 +88,8 @@ export function Editor({ onBack }: EditorProps) {
         break
       case 'eraser':
         c.isDrawingMode = true
-        // Use white brush as eraser (paint over with shirt background color)
         c.freeDrawingBrush = new fabric.PencilBrush(c)
-        c.freeDrawingBrush.color = 'rgba(255,255,255,0)'
+        c.freeDrawingBrush.color = '#FFFFFF'
         c.freeDrawingBrush.width = drawSize * 4
         break
     }
@@ -133,7 +133,7 @@ export function Editor({ onBack }: EditorProps) {
       bgColor,
     }
     saveDesign(design)
-    navigate('/gallery')
+    navigate('/finish')
   }, [canvas, canvasSize, selectedFit, selectedGender, saveDesign, navigate])
 
   return (
