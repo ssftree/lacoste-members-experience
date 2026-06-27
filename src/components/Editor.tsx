@@ -86,6 +86,12 @@ export function Editor({ onBack }: EditorProps) {
         c.freeDrawingBrush.color = drawColor
         c.freeDrawingBrush.width = drawSize * 3
         break
+      case 'texture':
+        c.isDrawingMode = true
+        c.freeDrawingBrush = new fabric.PencilBrush(c)
+        c.freeDrawingBrush.color = 'rgba(0,0,0,0.15)'
+        c.freeDrawingBrush.width = 20
+        break
       case 'eraser':
         c.isDrawingMode = true
         c.freeDrawingBrush = new fabric.PencilBrush(c)
@@ -216,7 +222,7 @@ export function Editor({ onBack }: EditorProps) {
           onClose={() => { setShowShapePicker(false); setActiveTool('move') }}
         />
       )}
-      {(activeTool === 'draw' || activeTool === 'marker') && (
+      {(activeTool === 'draw' || activeTool === 'marker' || activeTool === 'texture') && (
         <DrawSettings
           color={drawColor}
           size={drawSize}
