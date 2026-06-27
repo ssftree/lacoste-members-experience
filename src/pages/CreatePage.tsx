@@ -1,3 +1,12 @@
+import { useState } from 'react'
+import { FitSelector } from '../components/FitSelector'
+import { Editor } from '../components/Editor'
+
 export function CreatePage() {
-  return <div className="h-screen bg-white text-black flex items-center justify-center font-figtree text-2xl">Create</div>
+  const [stage, setStage] = useState<'selector' | 'editor'>('selector')
+
+  if (stage === 'editor') {
+    return <Editor onBack={() => setStage('selector')} />
+  }
+  return <FitSelector onStart={() => setStage('editor')} />
 }
