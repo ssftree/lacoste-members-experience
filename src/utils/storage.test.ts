@@ -53,7 +53,7 @@ describe('seedDesignsIfEmpty', () => {
     result.forEach((d) => {
       expect(d.id).toMatch(/^seed-\d$/)
       expect(typeof d.createdAt).toBe('number')
-      expect(d.dataURL).toMatch(/^data:image\/svg\+xml;base64,/)
+      expect(d.dataURL).toMatch(/^\/shirt\/seeds\/seed-\d\.png$/)
       expect(d.canvasJSON).toBe('{}')
       expect(d.likes).toBeGreaterThanOrEqual(50)
       expect(d.likes).toBeLessThanOrEqual(350)

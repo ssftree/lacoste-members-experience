@@ -10,7 +10,7 @@ import { StickerPicker } from './StickerPicker'
 import { ShapePicker } from './ShapePicker'
 import { ShirtSVG } from '../assets/ShirtSVG'
 import { compositeShirtImage } from '../utils/canvas'
-import { shirtToDataURL } from '../assets/ShirtSVG'
+import { POLO_WHITE_SRC } from '../utils/shirt'
 import type { ToolName, Design } from '../types'
 import { CARD_BG_COLORS as COLORS } from '../types'
 
@@ -125,8 +125,7 @@ export function Editor({ onBack }: EditorProps) {
     const c = canvas.current
     if (!c) return
     const canvasDataURL = c.toDataURL({ format: 'png', multiplier: 1 })
-    const shirtDataURL = shirtToDataURL('#FFFFFF', canvasSize.width, canvasSize.height)
-    const composited = await compositeShirtImage(shirtDataURL, canvasDataURL, canvasSize.width, canvasSize.height)
+    const composited = await compositeShirtImage(POLO_WHITE_SRC, canvasDataURL, canvasSize.width, canvasSize.height)
     const bgColor = COLORS[Math.floor(Math.random() * COLORS.length)]
     const design: Design = {
       id: crypto.randomUUID(),
@@ -199,8 +198,8 @@ export function Editor({ onBack }: EditorProps) {
 
       {/* Shirt + Canvas area */}
       <div className="flex-1 flex items-center justify-center relative overflow-hidden">
-        <div ref={shirtRef} className="relative h-full w-auto aspect-[400/460] max-h-[75vh]">
-          <ShirtSVG color="#FFFFFF" className="w-full h-full drop-shadow-xl" />
+        <div ref={shirtRef} className="relative h-full w-auto aspect-[835/905] max-h-[75vh]">
+          <ShirtSVG color="#FFFFFF" className="absolute inset-0 w-full h-full drop-shadow-xl" />
           <canvas
             ref={canvasElRef}
             className="absolute inset-0 w-full h-full"
